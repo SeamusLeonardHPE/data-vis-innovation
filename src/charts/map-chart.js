@@ -1,7 +1,15 @@
 import * as echarts from 'echarts';
 
-// HPE status colours (foreground tokens)
-const STATUS = {
+// HPE status colours — background tokens (map area fills)
+const STATUS_BG = {
+  ok:      '#d1ffee',
+  warning: '#fff3dd',
+  critical:'#ffecec',
+  unknown: '#f5f5f5',
+};
+
+// HPE status colours — foreground tokens (hover state)
+const STATUS_FG = {
   ok:      '#009a71',
   warning: '#d36d00',
   critical:'#ec3331',
@@ -43,27 +51,41 @@ export default {
             : `${p.name}<br/>Not monitored`;
         },
       },
-      visualMap: { show: false },
-      legend: {
-        orient: 'vertical',
-        right: 10,
-        top: 10,
-        data: ['ok', 'warning', 'critical', 'unknown'],
-        formatter: (name) => name.charAt(0).toUpperCase() + name.slice(1),
-        textStyle: { fontSize: 11 },
-      },
+      // Manual legend via graphic — map series can't auto-link per-item colours to legend
+      graphic: [
+        ...['ok', 'warning', 'critical', 'unknown'].map((status, i) => ([
+          {
+            type: 'rect',
+            right: 10,
+            top: 12 + i * 22,
+            shape: { width: 14, height: 14 },
+            style: { fill: STATUS_BG[status], stroke: STATUS_FG[status], lineWidth: 1.5 },
+          },
+          {
+            type: 'text',
+            right: 30,
+            top: 12 + i * 22,
+            style: {
+              text: status.charAt(0).toUpperCase() + status.slice(1),
+              font: '11px sans-serif',
+              fill: '#555',
+              textAlign: 'right',
+            },
+          },
+        ])).flat(),
+      ],
       series: [
         {
           name: 'Server Status',
           type: 'map',
           map: 'USA',
           roam: false,
-          emphasis: { label: { show: false }, itemStyle: { areaColor: '#d0e4ff' } },
           itemStyle: { areaColor: '#f0f0f0', borderColor: '#ffffff', borderWidth: 1 },
+          emphasis: { label: { show: false }, itemStyle: { areaColor: '#d8d8d8' } },
           data: SERVER_DATA.map((s) => ({
             name: s.name,
-            value: s.value,
-            itemStyle: { areaColor: STATUS[s.status] },
+            itemStyle: { areaColor: STATUS_BG[s.status] },
+            emphasis: { itemStyle: { areaColor: STATUS_FG[s.status] } },
           })),
         },
       ],

@@ -88,5 +88,5 @@ Use when a full-strength foreground colour is too heavy — e.g. area fills, San
 | dependency-graph    | Categorical — C1–C6    | Node colour encodes service type grouping           |
 | tree-diagram        | n/a                    | No explicit colour — inherits theme default         |
 | chord-diagram       | Coming soon            | —                                                   |
-| map-chart           | Coming soon            | —                                                   |
-| choropleth-map      | Coming soon            | —                                                   |
+| map-chart           | Status — background    | ok/warning/critical/unknown as area fills; unmonitored = `#f0f0f0` |
+| choropleth-map      | Sequential gradient    | `background.info` (`#e3f1ff`) → categorical C4 (`#003cae`); hover = C3 (`#7764fc`) |
