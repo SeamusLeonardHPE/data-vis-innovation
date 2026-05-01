@@ -24,7 +24,7 @@ Open [http://localhost:5173](http://localhost:5173).
 
 ## Using in CodeSandbox
 
-Import the repository URL directly at [codesandbox.io](https://codesandbox.io). CodeSandbox detects the Vite config automatically and runs `pnpm install && pnpm dev`.
+Import the repository URL directly at [codesandbox.io](https://codesandbox.io). In the DevBox terminal run `npm install && npm run dev` — CodeSandbox uses npm rather than pnpm.
 
 ---
 
