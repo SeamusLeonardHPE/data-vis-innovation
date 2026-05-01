@@ -3,7 +3,7 @@
 // ChartCard        — full detail card (primary recommendation)
 // ExpandableChartCard — click-to-expand row for secondary alternatives
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactECharts from 'echarts-for-react';
 import {
   Accordion,
@@ -37,7 +37,37 @@ export function DetailList({ items }) {
 // Shared chart preview block used by both ChartCard and ExpandableChartCard.
 function ChartPreview({ chartId }) {
   const entry = CHART_REGISTRY[chartId];
-  if (entry?.option) {
+  const [asyncOption, setAsyncOption] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!entry?.load) return;
+    setLoading(true);
+    entry.load().then((opt) => {
+      setAsyncOption(opt);
+      setLoading(false);
+    });
+  }, [chartId]);
+
+  const option = asyncOption ?? entry?.option ?? null;
+
+  if (loading) {
+    return (
+      <Box
+        height={`${entry?.height ?? 240}px`}
+        background="background-contrast"
+        round="xsmall"
+        align="center"
+        justify="center"
+        margin={{ bottom: 'small' }}
+        border={{ color: 'border', size: 'xsmall' }}
+      >
+        <Text size="small" color="text-xweak">Loading preview…</Text>
+      </Box>
+    );
+  }
+
+  if (option) {
     return (
       <Box
         round="xsmall"
@@ -46,14 +76,15 @@ function ChartPreview({ chartId }) {
         border={{ color: 'border', size: 'xsmall' }}
       >
         <ReactECharts
-          option={entry.option}
-          style={{ height: `${entry.height ?? 240}px`, width: '100%' }}
+          option={option}
+          style={{ height: `${entry?.height ?? 240}px`, width: '100%' }}
           notMerge
           lazyUpdate
         />
       </Box>
     );
   }
+
   return (
     <Box
       height="120px"
