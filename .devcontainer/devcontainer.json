@@ -1,0 +1,5 @@
+{
+  "name": "DataVis Explorer",
+  "postCreateCommand": "pnpm install",
+  "postStartCommand": "pnpm dev"
+}
