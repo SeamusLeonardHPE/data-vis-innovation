@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "test -d node_modules || pnpm install",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
