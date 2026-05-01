@@ -1,5 +1,5 @@
 export default {
-  height: 240,
+  height: 340,
   option: {
     tooltip: { trigger: 'item', formatter: '{b}: {c}' },
     series: [

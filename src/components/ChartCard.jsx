@@ -18,7 +18,7 @@ import {
   Tag,
   Text,
 } from 'grommet';
-import { FormDown, FormUp } from 'grommet-icons';
+import { CaretDown, CaretUp } from '@hpe-design/icons-grommet';
 import { CHARTS } from '../engine.js';
 import { CHART_REGISTRY } from '../charts/index.js';
 
@@ -84,6 +84,7 @@ function ChartPreview({ chartId }) {
       >
         <ReactECharts
           option={option}
+          theme="hpe"
           style={{ height: `${entry?.height ?? 240}px`, width: '100%' }}
           notMerge
           lazyUpdate
@@ -119,22 +120,18 @@ function ChartDetail({ chartId, chart }) {
         {chart.description}
       </Text>
 
-      <Accordion>
-        <AccordionPanel label={<Text size="small" weight="bold">Best for</Text>}>
-          <DetailList items={chart.bestFor} />
-        </AccordionPanel>
-        <AccordionPanel label={<Text size="small" weight="bold">When to use</Text>}>
-          <DetailList items={chart.useWhen} />
-        </AccordionPanel>
-        <AccordionPanel label={<Text size="small" weight="bold">Use with caution</Text>}>
-          <DetailList items={chart.useCaution} />
-        </AccordionPanel>
-        <AccordionPanel label={<Text size="small" weight="bold">Avoid when</Text>}>
-          <DetailList items={chart.avoidWhen} />
-        </AccordionPanel>
-        <AccordionPanel label={<Text size="small" weight="bold">Alternatives</Text>}>
-          <DetailList items={chart.alternatives} />
-        </AccordionPanel>
+      <Accordion multiple>
+        {[
+          ['Best for',        chart.bestFor],
+          ['When to use',     chart.useWhen],
+          ['Use with caution',chart.useCaution],
+          ['Avoid when',      chart.avoidWhen],
+          ['Alternatives',    chart.alternatives],
+        ].map(([title, items]) => (
+          <AccordionPanel key={title} label={<Text size="medium">{title}</Text>} pad="xxsmall">
+            <DetailList items={items} />
+          </AccordionPanel>
+        ))}
       </Accordion>
     </>
   );
@@ -147,13 +144,16 @@ export function ChartCard({ chartId }) {
 
   return (
     <Card background="background-front" elevation="small">
-      <CardHeader pad={{ horizontal: 'medium', top: 'medium', bottom: 'small' }}>
-        <Box direction="row" align="center" justify="between" fill="horizontal">
-          <Heading level={3} margin="none" size="small">
-            {chart.name}
-          </Heading>
-          <Tag name="Recommended" size="xsmall" />
-        </Box>
+      <CardHeader
+        direction="row"
+        align="center"
+        justify="between"
+        pad={{ horizontal: 'medium', top: 'medium', bottom: 'small' }}
+      >
+        <Heading level={3} margin="none" size="small">
+          {chart.name}
+        </Heading>
+        <Tag name="Recommended" size="xsmall" />
       </CardHeader>
 
       <CardBody pad={{ horizontal: 'medium', bottom: 'medium' }}>
@@ -187,11 +187,11 @@ export function ExpandableChartCard({ chartId }) {
         role="button"
         aria-expanded={open}
       >
-        <Box>
+        <Box direction="column">
           <Text weight="bold" size="small">{chart.name}</Text>
           <Text size="xsmall" color="text-weak">{chart.tagline}</Text>
         </Box>
-        {open ? <FormUp size="small" /> : <FormDown size="small" />}
+        {open ? <CaretUp size="small" /> : <CaretDown size="small" />}
       </Box>
 
       {/* Collapsible full detail */}

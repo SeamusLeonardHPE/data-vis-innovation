@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hpe-design/icons-grommet": "^1.2.0",
     "echarts": "^6.0.0",
     "echarts-for-react": "^3",
     "grommet": "^2",

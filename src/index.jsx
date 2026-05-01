@@ -12,11 +12,11 @@ import {
   Button,
   Grommet,
   Heading,
-  Tag,
   Text,
   TextInput,
 } from 'grommet';
 import { hpe } from 'grommet-theme-hpe';
+import { Analytics, Checkmark, Database } from '@hpe-design/icons-grommet';
 import { resolveNarrativeInput } from './engine.js';
 import { INTENTS, TASKS_BY_INTENT, SECONDARY_QUESTION, getResults } from './ui-config.js';
 import { ChartCard, ExpandableChartCard } from './components/ChartCard.jsx';
@@ -33,20 +33,37 @@ function IntentCard({ intent, selected, onClick }) {
       pad={{ horizontal: 'small', vertical: 'xsmall' }}
       gap="2px"
       round="xsmall"
-      alignSelf="start"
-      width={{ max: '220px' }}
-      border={{ color: selected ? 'brand' : 'border', size: selected ? 'medium' : 'xsmall' }}
-      background={selected ? 'brand' : 'background-front'}
-      style={{ cursor: 'pointer' }}
+      background="background-front"
+      border={{ color: 'border', size: 'xsmall' }}
+      style={{
+        cursor: 'pointer',
+        boxShadow: selected ? 'inset 0 0 0 2px var(--hpe-color-border-selected, #01A982)' : undefined,
+      }}
     >
-      <Text size="small" weight="bold" color={selected ? 'white' : 'text'}>
-        {intent.label}
-      </Text>
-      <Text size="xsmall" color={selected ? 'white' : 'text-weak'}>
+      {/* Indicator — top-right radio circle */}
+      <Box direction="row" justify="between" align="start">
+        <Text size="small" weight="bold" color="text">
+          {intent.label}
+        </Text>
+        <Box
+          round="full"
+          flex={false}
+          width="18px"
+          height="18px"
+          align="center"
+          justify="center"
+          border={{ color: selected ? 'transparent' : 'border', size: 'xsmall' }}
+          background={selected ? 'background-selected-primary-strong' : undefined}
+          margin={{ left: 'xsmall' }}
+        >
+          {selected && <Checkmark size="small" color="text-strong" />}
+        </Box>
+      </Box>
+      <Text size="xsmall" color="text-weak">
         {intent.description}
       </Text>
       {intent.example && (
-        <Text size="xsmall" color={selected ? 'light-4' : 'text-xweak'} style={{ fontStyle: 'italic' }}>
+        <Text size="xsmall" color="text-xweak" margin={{ top: 'auto' }} pad={{ top: 'xsmall' }} style={{ fontStyle: 'italic', paddingTop: '6px' }}>
           {intent.example}
         </Text>
       )}
@@ -59,7 +76,8 @@ function TaskButton({ label, selected, onClick }) {
     <Button
       label={label}
       onClick={onClick}
-      primary={selected}
+      secondary
+      active={selected}
       size="small"
     />
   );
@@ -100,30 +118,17 @@ export const DataVisRefinedEmbedded = () => {
     ? narrativeResult?.result ?? null
     : getResults(selectedIntent, selectedTask);
 
-  const activeChips = [
-    selectedIntent
-      ? {
-          id: 'intent',
-          label: INTENTS.find((i) => i.id === selectedIntent)?.label,
-          onRemove: () => { setSelectedIntent(null); setSelectedTask(null); },
-        }
-      : null,
-    selectedTask
-      ? {
-          id: 'task',
-          label: tasks?.find((t) => t.id === selectedTask)?.label,
-          onRemove: () => setSelectedTask(null),
-        }
-      : null,
-  ].filter(Boolean);
+  // Active selection chips are omitted intentionally.
+  // Buttons already toggle on second click, making chips redundant at this scale.
+  // Restore if the UI gains composable multi-select filters (intent + task + data shape etc.)
 
   return (
-    <Box direction="row" pad="medium" gap="medium" align="start">
+    <Box direction="row" pad="large" gap="medium" align="start">
       {/* LEFT — Decision panel */}
       <Box width="30%" flex={false} gap="medium">
         {/* Narrative input */}
         <Box gap="xsmall">
-          <Text size="small" weight="bold" color="text-weak">Describe what you want to show</Text>
+        <Heading level={4} margin="none">Search by narrative</Heading>
           <TextInput
             placeholder="e.g. compare sales by region over time"
             value={narrativeText}
@@ -140,8 +145,8 @@ export const DataVisRefinedEmbedded = () => {
 
         {/* Primary question — intent chips */}
         <Box gap="small">
-          <Heading level={4} margin="none">What are you trying to show?</Heading>
-          <Box direction="row" wrap gap="xsmall">
+          <Heading level={4} margin="none">Intent</Heading>
+          <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {INTENTS.map((intent) => (
               <IntentCard
                 key={intent.id}
@@ -170,19 +175,6 @@ export const DataVisRefinedEmbedded = () => {
           </Box>
         )}
 
-        {/* Active selection chips */}
-        {activeChips.length > 0 && (
-          <Box direction="row" wrap gap="small">
-            {activeChips.map((chip) => (
-              <Tag
-                key={chip.id}
-                value={chip.label}
-                onRemove={chip.onRemove}
-                size="small"
-              />
-            ))}
-          </Box>
-        )}
       </Box>
 
       {/* RIGHT — Results panel */}
@@ -190,23 +182,71 @@ export const DataVisRefinedEmbedded = () => {
         {selectedIntent === 'not-sure' ? (
           <GuidancePanel />
         ) : !results ? (
-          <Box height={{ min: '60vh' }} align="center" justify="center">
-            <Text color="text-weak">Select an option to see recommendations</Text>
+          <Box gap="medium">
+            <Box gap="xsmall">
+              <Heading level={2} margin="none">Match your intent to the right visualisation</Heading>
+              <Text color="text-weak">
+                Start by describing what you want to show, or select an intent on the left.
+              </Text>
+            </Box>
+            <Box
+            direction="row"
+            gap="medium"
+            fill="horizontal"
+            align="stretch"
+          >
+            {[
+              {
+                icon: <Analytics size="large" />,
+                heading: 'Search for a chart type',
+                body: 'Describe what you want to communicate in plain language and we\'ll match it to the most effective visualisation.',
+              },
+              {
+                icon: <Database size="large" />,
+                heading: 'Select a suitable data set',
+                body: 'Choose your intent and data shape to see chart recommendations with guidance on when and why each one works.',
+              },
+            ].map(({ icon, heading, body }) => (
+              <Box
+                key={heading}
+                flex
+                pad="large"
+                round="small"
+                background="background-front"
+                border={{ color: 'border', size: 'xsmall' }}
+                gap="medium"
+                align="center"
+                justify="center"
+                style={{ textAlign: 'center' }}
+              >
+                <Box
+                  pad="medium"
+                  round="small"
+                  background="background-back"
+                >
+                  {icon}
+                </Box>
+                <Heading level={2} margin="none">{heading}</Heading>
+                <Text color="text-weak">{body}</Text>
+              </Box>
+            ))}
+          </Box>
           </Box>
         ) : (
-          <>
-            {results.primary && (
-              <ChartCard chartId={results.primary} primary />
-            )}
+          <Box gap="medium">
+            {results.primary && <ChartCard chartId={results.primary} primary />}
+            
             {results.secondary?.length > 0 && (
-              <Box gap="small">
-                <Text size="small" weight="bold" color="text-weak">Also consider</Text>
-                {results.secondary.map((id) => (
-                  <ExpandableChartCard key={id} chartId={id} />
-                ))}
+              <Box gap="xsmall">
+                <Heading level={2} margin="none">Also consider</Heading>
+                <Box gap="small">
+                  {results.secondary.map((id) => (
+                    <ExpandableChartCard key={id} chartId={id} />
+                  ))}
+                </Box>
               </Box>
             )}
-          </>
+          </Box>
         )}
       </Box>
     </Box>
@@ -221,7 +261,7 @@ const DataVisRefined = () => {
   }, []);
 
   return (
-    <Grommet theme={hpe} full>
+    <Grommet theme={hpe} full background="background-back">
       <DataVisRefinedEmbedded />
     </Grommet>
   );

@@ -1748,7 +1748,10 @@
         "status": "not-available"
       },
       "echarts": {
-        "status": "available"
+        "status": "partial",
+        "notes": [
+          "No native lollipop type. Implemented by combining a thin bar series (barWidth: 2) with a pictorialBar series rendering a circle symbol at the end of each bar."
+        ]
       }
     }
   },
@@ -2157,7 +2160,10 @@
         "status": "not-available"
       },
       "echarts": {
-        "status": "available"
+        "status": "partial",
+        "notes": [
+          "No native waterfall type. Implemented using two stacked bar series: a transparent placeholder bar sets the baseline for each column, and a second bar renders the positive or negative change on top."
+        ]
       }
     }
   },
@@ -2538,7 +2544,10 @@
         "status": "not-available"
       },
       "echarts": {
-        "status": "available"
+        "status": "partial",
+        "notes": [
+          "No native histogram type. Implemented using a bar series with barWidth set to ~99% to eliminate gaps between bins. Bin ranges must be pre-calculated; ECharts does not compute bins automatically unless the ecSimpleTransform plugin is used."
+        ]
       }
     }
   },

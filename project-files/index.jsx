@@ -14,7 +14,7 @@ import {
   TextInput,
 } from 'grommet';
 import { hpe } from 'grommet-theme-hpe';
-import schemaRaw from './refined-schema-v2.json';
+import schemaRaw from './schema.json';
 
 // ─── Schema helpers ───────────────────────────────────────────────────────────
 //
@@ -369,7 +369,8 @@ function TaskButton({ label, selected, onClick }) {
     <Button
       label={label}
       onClick={onClick}
-      primary={selected}
+      secondary
+      active={selected}
       size="small"
     />
   );
@@ -566,7 +567,7 @@ export const DataVisRefinedEmbedded = () => {
         {/* Secondary question — revealed after intent selection */}
         {tasks && (
           <Box gap="small">
-            <Text weight="bold">{SECONDARY_QUESTION[selectedIntent]}</Text>
+            <Heading level={4} margin="none">{SECONDARY_QUESTION[selectedIntent]}</Heading>
             <Box direction="row" wrap gap="small">
               {tasks.map((task) => (
                 <TaskButton
