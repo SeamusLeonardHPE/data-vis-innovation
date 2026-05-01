@@ -12,7 +12,7 @@ export default {
         name: 'Used Capacity',
         type: 'bar',
         data: [320, 480, 210, 550, 390],
-        color: '#01A982',
+        color: '#0070f8',
       },
     ],
   },

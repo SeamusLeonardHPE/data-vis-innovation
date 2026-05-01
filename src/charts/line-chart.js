@@ -10,8 +10,8 @@ export default {
     },
     yAxis: { type: 'value', name: 'CPU Usage (%)', max: 100 },
     series: [
-      { name: 'Cluster A', type: 'line', smooth: true, data: [42, 58, 61, 74, 69, 45, 38], color: '#01A982' },
-      { name: 'Cluster B', type: 'line', smooth: true, data: [38, 42, 55, 68, 71, 52, 40], color: '#7630EA' },
+      { name: 'Cluster A', type: 'line', smooth: true, data: [42, 58, 61, 74, 69, 45, 38], color: '#0070f8' },
+      { name: 'Cluster B', type: 'line', smooth: true, data: [38, 42, 55, 68, 71, 52, 40], color: '#009a71' },
     ],
   },
 };

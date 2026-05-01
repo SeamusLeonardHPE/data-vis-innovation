@@ -17,7 +17,7 @@ export default {
         type: 'bar',
         data: [120, 890, 1240, 680, 310, 85, 22],
         barWidth: '99%',
-        color: '#01A982',
+        color: '#0070f8',
         itemStyle: { borderRadius: 0 },
       },
     ],

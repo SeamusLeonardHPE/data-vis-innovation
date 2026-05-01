@@ -19,7 +19,7 @@ export default {
       orient: 'horizontal',
       left: 'center',
       bottom: '2%',
-      inRange: { color: ['#e8f5f0', '#01A982'] },
+      inRange: { color: ['#e5effd', '#0070f8'] },
     },
     series: [
       {

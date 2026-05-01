@@ -18,11 +18,11 @@ export default {
       interval: 1,
     },
     series: [
-      { name: 'node-01', type: 'line', data: [3, 1, 2, 1], color: '#01A982', symbolSize: 8 },
-      { name: 'node-02', type: 'line', data: [1, 2, 1, 3], color: '#7630EA', symbolSize: 8 },
-      { name: 'node-03', type: 'line', data: [2, 4, 3, 2], color: '#00C8FF', symbolSize: 8 },
-      { name: 'node-04', type: 'line', data: [5, 3, 4, 4], color: '#FFC805', symbolSize: 8 },
-      { name: 'node-05', type: 'line', data: [4, 5, 5, 5], color: '#FC5A1F', symbolSize: 8 },
+      { name: 'node-01', type: 'line', data: [3, 1, 2, 1], color: '#0070f8', symbolSize: 8 },
+      { name: 'node-02', type: 'line', data: [1, 2, 1, 3], color: '#009a71', symbolSize: 8 },
+      { name: 'node-03', type: 'line', data: [2, 4, 3, 2], color: '#7764fc', symbolSize: 8 },
+      { name: 'node-04', type: 'line', data: [5, 3, 4, 4], color: '#003cae', symbolSize: 8 },
+      { name: 'node-05', type: 'line', data: [4, 5, 5, 5], color: '#cc54a4', symbolSize: 8 },
     ],
   },
 };

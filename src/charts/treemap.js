@@ -2,6 +2,7 @@ export default {
   height: 240,
   option: {
     tooltip: { trigger: 'item', formatter: '{b}: {c} TB' },
+    color: ['#0070f8', '#009a71', '#7764fc', '#003cae', '#cc54a4', '#04909d', '#6c2b7c', '#d25f4b'],
     series: [
       {
         name: 'Storage',

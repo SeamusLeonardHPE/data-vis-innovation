@@ -9,9 +9,9 @@ export default {
         type: 'pie',
         radius: '60%',
         data: [
-          { value: 1840, name: 'Used',      itemStyle: { color: '#01A982' } },
-          { value: 640,  name: 'Available', itemStyle: { color: '#00C8FF' } },
-          { value: 320,  name: 'Reserved',  itemStyle: { color: '#FFC805' } },
+          { value: 1840, name: 'Used',      itemStyle: { color: '#0070f8' } },
+          { value: 640,  name: 'Available', itemStyle: { color: '#009a71' } },
+          { value: 320,  name: 'Reserved',  itemStyle: { color: '#7764fc' } },
         ],
         label: { formatter: '{b}\n{d}%' },
       },

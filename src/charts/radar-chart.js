@@ -17,8 +17,8 @@ export default {
         name: 'Performance',
         type: 'radar',
         data: [
-          { value: [85, 90, 78, 99, 62], name: 'Cluster A', itemStyle: { color: '#01A982' }, areaStyle: { opacity: 0.2 } },
-          { value: [72, 68, 85, 97, 88], name: 'Cluster B', itemStyle: { color: '#7630EA' }, areaStyle: { opacity: 0.2 } },
+          { value: [85, 90, 78, 99, 62], name: 'Cluster A', itemStyle: { color: '#0070f8' }, areaStyle: { opacity: 0.2 } },
+          { value: [72, 68, 85, 97, 88], name: 'Cluster B', itemStyle: { color: '#009a71' }, areaStyle: { opacity: 0.2 } },
         ],
       },
     ],

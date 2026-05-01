@@ -15,7 +15,7 @@ export default {
         areaStyle: { opacity: 0.3 },
         smooth: true,
         data: [120, 145, 138, 160, 175, 168],
-        color: '#01A982',
+        color: '#0070f8',
       },
     ],
   },

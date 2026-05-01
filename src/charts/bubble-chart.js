@@ -22,7 +22,7 @@ export default {
           [12,  320, 890, 'Cluster E'],
           [18,  240, 150, 'Cluster F'],
         ],
-        color: '#01A982',
+        color: '#0070f8',
       },
     ],
   },

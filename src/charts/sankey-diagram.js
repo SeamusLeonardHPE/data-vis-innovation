@@ -8,12 +8,12 @@ export default {
         layout: 'none',
         emphasis: { focus: 'adjacency' },
         data: [
-          { name: 'Ingested' },
-          { name: 'Deduplicated' },
-          { name: 'Compressed' },
-          { name: 'Stored Local' },
-          { name: 'Replicated' },
-          { name: 'Failed' },
+          { name: 'Ingested',     itemStyle: { color: '#0070f8' } },
+          { name: 'Deduplicated', itemStyle: { color: '#009a71' } },
+          { name: 'Compressed',   itemStyle: { color: '#7764fc' } },
+          { name: 'Stored Local', itemStyle: { color: '#003cae' } },
+          { name: 'Replicated',   itemStyle: { color: '#cc54a4' } },
+          { name: 'Failed',       itemStyle: { color: '#d25f4b' } },
         ],
         links: [
           { source: 'Ingested',     target: 'Deduplicated', value: 1200 },
