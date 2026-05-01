@@ -42,6 +42,13 @@ export default {
       'Puerto Rico': { left: -76, top: 26, width: 2 },
     });
     return {
+      title: {
+        text: 'Server Status by Region',
+        subtext: 'US infrastructure · simulated data',
+        left: 'left',
+        textStyle: { fontSize: 13, fontWeight: 'bold' },
+        subtextStyle: { fontSize: 11 },
+      },
       tooltip: {
         trigger: 'item',
         formatter: (p) => {

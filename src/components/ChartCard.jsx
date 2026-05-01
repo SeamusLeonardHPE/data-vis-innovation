@@ -41,12 +41,19 @@ function ChartPreview({ chartId }) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    // Always reset on chartId change, including when switching away from an async chart.
+    setAsyncOption(null);
+    setLoading(false);
     if (!entry?.load) return;
+    let cancelled = false;
     setLoading(true);
     entry.load().then((opt) => {
-      setAsyncOption(opt);
-      setLoading(false);
+      if (!cancelled) {
+        setAsyncOption(opt);
+        setLoading(false);
+      }
     });
+    return () => { cancelled = true; };
   }, [chartId]);
 
   const option = asyncOption ?? entry?.option ?? null;

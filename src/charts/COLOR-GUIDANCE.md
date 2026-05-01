@@ -87,6 +87,6 @@ Use when a full-strength foreground colour is too heavy — e.g. area fills, San
 | funnel-chart        | Status — background    | Raised=info, Acknowledged=warning, Investigating=critical, Resolved=info, Closed=ok |
 | dependency-graph    | Categorical — C1–C6    | Node colour encodes service type grouping           |
 | tree-diagram        | n/a                    | No explicit colour — inherits theme default         |
-| chord-diagram       | Coming soon            | —                                                   |
+| chord-diagram       | Categorical — C1–C6    | One colour per region node; gradient flows between pairs |
 | map-chart           | Status — background    | ok/warning/critical/unknown as area fills; unmonitored = `#f0f0f0` |
 | choropleth-map      | Sequential gradient    | `background.info` (`#e3f1ff`) → categorical C4 (`#003cae`); hover = C3 (`#7764fc`) |
