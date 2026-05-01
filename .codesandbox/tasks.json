@@ -8,10 +8,10 @@
   "tasks": {
     "dev": {
       "name": "Dev server",
-      "command": "pnpm install && pnpm dev",
+      "command": "pnpm install && fuser -k 2222/tcp; pnpm dev",
       "runAtStart": true,
       "preview": {
-        "port": 3000
+        "port": 2222
       }
     }
   }
