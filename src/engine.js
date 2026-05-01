@@ -99,8 +99,40 @@ export function getRecommendationsForIntent(intentId) {
   return { primary, secondary: rest.slice(0, 2) };
 }
 
-// ─── Narrative keyword scoring ────────────────────────────────────────────────
-// Free text → keyword match → schema traversal. No AI inference.
+// ─── Chart name direct-match ──────────────────────────────────────────────────
+// If the user types a chart name (or common synonym/abbreviation), return that
+// chart as the primary result immediately — before intent/task scoring runs.
+// Checked case-insensitively against the full lowercased input string.
+
+const CHART_NAME_MAP = [
+  { id: 'bar-chart',        terms: ['bar chart', 'bar graph', 'column chart', 'column graph'] },
+  { id: 'stacked-bar',      terms: ['stacked bar', 'stacked column'] },
+  { id: 'grouped-bar',      terms: ['grouped bar', 'clustered bar', 'grouped column', 'side by side bar'] },
+  { id: 'lollipop-chart',   terms: ['lollipop', 'dot plot', 'cleveland dot'] },
+  { id: 'line-chart',       terms: ['line chart', 'line graph'] },
+  { id: 'area-chart',       terms: ['area chart', 'area graph'] },
+  { id: 'stacked-area',     terms: ['stacked area', 'stream graph', 'streamgraph'] },
+  { id: 'bump-chart',       terms: ['bump chart', 'rank chart', 'ranking chart'] },
+  { id: 'waterfall-chart',  terms: ['waterfall', 'waterfall chart', 'bridge chart', 'cascade chart'] },
+  { id: 'pie-chart',        terms: ['pie chart', 'pie graph'] },
+  { id: 'donut-chart',      terms: ['donut chart', 'doughnut chart', 'donut graph', 'ring chart'] },
+  { id: 'treemap',          terms: ['treemap', 'tree map'] },
+  { id: 'funnel-chart',     terms: ['funnel chart', 'funnel graph', 'funnel'] },
+  { id: 'histogram',        terms: ['histogram', 'frequency chart', 'distribution chart'] },
+  { id: 'box-plot',         terms: ['box plot', 'box and whisker', 'boxplot', 'whisker plot'] },
+  { id: 'scatter-plot',     terms: ['scatter plot', 'scatter graph', 'scatter chart', 'scatterplot', 'xy chart', 'xy plot'] },
+  { id: 'bubble-chart',     terms: ['bubble chart', 'bubble graph', 'bubble plot'] },
+  { id: 'heatmap',          terms: ['heatmap', 'heat map'] },
+  { id: 'radar-chart',      terms: ['radar chart', 'spider chart', 'spider graph', 'radar graph', 'web chart'] },
+  { id: 'chord-diagram',    terms: ['chord diagram', 'chord chart'] },
+  { id: 'sankey-diagram',   terms: ['sankey', 'sankey diagram', 'sankey chart', 'flow diagram', 'alluvial'] },
+  { id: 'map-chart',        terms: ['map', 'map chart', 'symbol map', 'dot map'] },
+  { id: 'choropleth-map',   terms: ['choropleth', 'choropleth map', 'filled map', 'colour map', 'color map'] },
+  { id: 'dependency-graph', terms: ['dependency graph', 'network graph', 'force graph', 'node link', 'node-link'] },
+  { id: 'tree-diagram',     terms: ['tree diagram', 'org chart', 'hierarchy chart', 'tree chart'] },
+];
+
+
 
 const INTENT_KEYWORDS = {
   compare:      ['compare', 'difference', 'bigger', 'smaller', 'highest', 'lowest', 'vs', 'versus', 'best', 'worst', 'rank', 'ranking', 'top', 'bottom'],
@@ -140,6 +172,23 @@ function scoreKeywords(input, dictionary) {
 export function resolveNarrativeInput(text) {
   if (!text.trim()) return null;
   const input = text.toLowerCase();
+
+  // 1. Direct chart name match — highest priority.
+  for (const { id, terms } of CHART_NAME_MAP) {
+    if (terms.some((t) => input.includes(t))) {
+      const alternatives = (schemaById[id]?.relations ?? [])
+        .filter((r) => r.type === 'alternative-to')
+        .map((r) => r.target)
+        .filter((altId) => CHARTS[altId]);
+      return {
+        source: 'chart-name',
+        id,
+        result: { primary: id, secondary: alternatives.slice(0, 2) },
+      };
+    }
+  }
+
+  // 2. Task keyword match.
   const intentScores = scoreKeywords(input, INTENT_KEYWORDS);
   const taskScores = scoreKeywords(input, TASK_KEYWORDS);
   const topIntent = Object.entries(intentScores).sort((a, b) => b[1] - a[1])[0];
@@ -147,6 +196,8 @@ export function resolveNarrativeInput(text) {
   if (topTask && topTask[1] > 0) {
     return { source: 'task', id: topTask[0], result: getRecommendationsForTask(topTask[0]) };
   }
+
+  // 3. Intent keyword match.
   if (topIntent && topIntent[1] > 0) {
     return { source: 'intent', id: topIntent[0], result: getRecommendationsForIntent(topIntent[0]) };
   }
