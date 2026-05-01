@@ -6,7 +6,7 @@
 // Chart result card     → components/ChartCard.jsx
 // Exploration panel     → components/GuidancePanel.jsx
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Box,
   Button,
@@ -173,7 +173,13 @@ export const DataVisRefinedEmbedded = () => {
   const [narrativeText, setNarrativeText] = useState("");
   const [activeTab, setActiveTab] = useState(0);
   const [flashKey, setFlashKey] = useState(0);
+  const [debouncedText, setDebouncedText] = useState("");
   const searchRef = useRef(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedText(narrativeText), 1000);
+    return () => clearTimeout(t);
+  }, [narrativeText]);
 
   const handleIntentClick = (id) => {
     setNarrativeText("");
@@ -188,8 +194,10 @@ export const DataVisRefinedEmbedded = () => {
 
   const handleNarrativeChange = (e) => {
     setNarrativeText(e.target.value);
+    if (!e.target.value) setDebouncedText("");
     setSelectedIntent(null);
     setSelectedTask(null);
+    setSelectedChart(null);
   };
 
   const handleTaskClick = (id) => {
@@ -203,14 +211,16 @@ export const DataVisRefinedEmbedded = () => {
     setSelectedTask(null);
     setSelectedChart(null);
     setNarrativeText("");
+    setDebouncedText("");
   };
 
   const tasks = selectedIntent ? TASKS_BY_INTENT[selectedIntent] : null;
 
-  const narrativeResult = resolveNarrativeInput(narrativeText);
+  const narrativeResult = resolveNarrativeInput(debouncedText);
+  const isSearching = narrativeText.trim() && narrativeText !== debouncedText;
   const results = selectedChart
     ? { primary: selectedChart, secondary: [] }
-    : narrativeText.trim()
+    : debouncedText.trim()
       ? (narrativeResult?.result ?? null)
       : getResults(selectedIntent, selectedTask);
 
@@ -235,7 +245,12 @@ export const DataVisRefinedEmbedded = () => {
                 size="small"
                 type="search"
               />
-              {narrativeText.trim() && narrativeResult?.source === "none" && (
+              {isSearching && (
+                <Text size="xsmall" color="text-weak">
+                  Searching…
+                </Text>
+              )}
+              {!isSearching && debouncedText.trim() && narrativeResult?.source === "none" && (
                 <Text size="xsmall" color="status-warning">
                   No match found — try selecting an intent below
                 </Text>
@@ -374,8 +389,8 @@ export const DataVisRefinedEmbedded = () => {
               </Box>
             ) : (
               <Box gap="medium">
-                {/* Task refinement — shown above the recommended card when an intent is selected */}
-                {tasks && (
+                {/* Task refinement — shown when intent is selected and narrative isn't driving results */}
+                {tasks && !narrativeText.trim() && (
                   <Box gap="small">
                     <Text weight="bold">
                       {SECONDARY_QUESTION[selectedIntent]}
