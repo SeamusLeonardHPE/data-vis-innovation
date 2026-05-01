@@ -17,9 +17,9 @@ export default {
         },
         emphasis: { label: { show: false } },
         data: [
-          { value: 2840, name: 'Protected',   itemStyle: { color: '#01A982' } },
-          { value: 620,  name: 'Unprotected', itemStyle: { color: '#FC5A1F' } },
-          { value: 340,  name: 'Pending',     itemStyle: { color: '#FFC805' } },
+          { value: 2840, name: 'Protected',   itemStyle: { color: '#009a71' } },
+          { value: 620,  name: 'Unprotected', itemStyle: { color: '#ec3331' } },
+          { value: 340,  name: 'Pending',     itemStyle: { color: '#d36d00' } },
         ],
       },
     ],

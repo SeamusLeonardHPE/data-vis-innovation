@@ -9,9 +9,9 @@ export default {
     },
     yAxis: { type: 'value', name: 'Backup Jobs' },
     series: [
-      { name: 'Succeeded', type: 'bar', stack: 'jobs', data: [204, 178, 245, 190, 312], color: '#01A982' },
-      { name: 'Failed',    type: 'bar', stack: 'jobs', data: [12,  28,  5,   18,  7],   color: '#FC5A1F' },
-      { name: 'Pending',   type: 'bar', stack: 'jobs', data: [34,  12,  20,  42,  15],  color: '#FFC805' },
+      { name: 'Succeeded', type: 'bar', stack: 'jobs', data: [204, 178, 245, 190, 312], color: '#009a71' },
+      { name: 'Failed',    type: 'bar', stack: 'jobs', data: [12,  28,  5,   18,  7],   color: '#ec3331' },
+      { name: 'Pending',   type: 'bar', stack: 'jobs', data: [34,  12,  20,  42,  15],  color: '#d36d00' },
     ],
   },
 };
