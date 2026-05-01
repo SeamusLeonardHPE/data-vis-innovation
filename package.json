@@ -14,6 +14,7 @@
     "grommet": "^2",
     "grommet-icons": "^4",
     "grommet-theme-hpe": "^8.1.4",
+    "hpe-design-tokens": "^2.2.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "styled-components": "^6.4.1"

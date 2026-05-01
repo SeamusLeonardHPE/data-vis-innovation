@@ -118,9 +118,9 @@ export const DataVisRefinedEmbedded = () => {
   ].filter(Boolean);
 
   return (
-    <Box direction="row" fill pad="medium" gap="medium" overflow="hidden">
+    <Box direction="row" pad="medium" gap="medium" align="start">
       {/* LEFT — Decision panel */}
-      <Box width="30%" flex={false} gap="medium" overflow="auto">
+      <Box width="30%" flex={false} gap="medium">
         {/* Narrative input */}
         <Box gap="xsmall">
           <Text size="small" weight="bold" color="text-weak">Describe what you want to show</Text>
@@ -186,11 +186,11 @@ export const DataVisRefinedEmbedded = () => {
       </Box>
 
       {/* RIGHT — Results panel */}
-      <Box flex gap="medium" overflow="auto">
+      <Box flex gap="medium">
         {selectedIntent === 'not-sure' ? (
           <GuidancePanel />
         ) : !results ? (
-          <Box fill align="center" justify="center">
+          <Box height={{ min: '60vh' }} align="center" justify="center">
             <Text color="text-weak">Select an option to see recommendations</Text>
           </Box>
         ) : (
