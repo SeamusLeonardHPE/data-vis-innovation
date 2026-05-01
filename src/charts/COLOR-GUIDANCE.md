@@ -84,7 +84,7 @@ Use when a full-strength foreground colour is too heavy — e.g. area fills, San
 | heatmap             | Categorical gradient   | Light blue (`#e5effd`) → C1 (`#0070f8`)             |
 | radar-chart         | Categorical — C1, C2   | Two overlapping series                              |
 | sankey-diagram      | Categorical — C1–C5, C8| Nodes coloured by type; "Failed" = C8               |
-| funnel-chart        | Categorical — C1–C5    | Sequential process stages                           |
+| funnel-chart        | Status — background    | Raised=info, Acknowledged=warning, Investigating=critical, Resolved=info, Closed=ok |
 | dependency-graph    | Categorical — C1–C6    | Node colour encodes service type grouping           |
 | tree-diagram        | n/a                    | No explicit colour — inherits theme default         |
 | chord-diagram       | Coming soon            | —                                                   |

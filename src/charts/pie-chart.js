@@ -8,6 +8,7 @@ export default {
         name: 'Storage State',
         type: 'pie',
         radius: '60%',
+        itemStyle: { borderWidth: 2, borderColor: '#ffffff' },
         data: [
           { value: 1840, name: 'Used',      itemStyle: { color: '#0070f8' } },
           { value: 640,  name: 'Available', itemStyle: { color: '#009a71' } },

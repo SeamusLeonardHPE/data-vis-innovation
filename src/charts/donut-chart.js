@@ -16,6 +16,7 @@ export default {
           fontWeight: 'bold',
         },
         emphasis: { label: { show: false } },
+        itemStyle: { borderWidth: 2, borderColor: '#ffffff' },
         data: [
           { value: 2840, name: 'Protected',   itemStyle: { color: '#009a71' } },
           { value: 620,  name: 'Unprotected', itemStyle: { color: '#ec3331' } },
