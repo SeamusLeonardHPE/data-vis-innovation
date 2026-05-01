@@ -1,0 +1,18 @@
+{
+  "setupTasks": [
+    {
+      "name": "Install dependencies",
+      "command": "pnpm install"
+    }
+  ],
+  "tasks": {
+    "dev": {
+      "name": "Dev server",
+      "command": "pnpm dev",
+      "runAtStart": true,
+      "preview": {
+        "port": 2222
+      }
+    }
+  }
+}
