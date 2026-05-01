@@ -19,7 +19,7 @@ import {
 import { hpe } from 'grommet-theme-hpe';
 import { resolveNarrativeInput } from './engine.js';
 import { INTENTS, TASKS_BY_INTENT, SECONDARY_QUESTION, getResults } from './ui-config.js';
-import { ChartCard } from './components/ChartCard.jsx';
+import { ChartCard, ExpandableChartCard } from './components/ChartCard.jsx';
 import { GuidancePanel } from './components/GuidancePanel.jsx';
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
@@ -200,8 +200,9 @@ export const DataVisRefinedEmbedded = () => {
             )}
             {results.secondary?.length > 0 && (
               <Box gap="small">
+                <Text size="small" weight="bold" color="text-weak">Also consider</Text>
                 {results.secondary.map((id) => (
-                  <ChartCard key={id} chartId={id} primary={false} />
+                  <ExpandableChartCard key={id} chartId={id} />
                 ))}
               </Box>
             )}

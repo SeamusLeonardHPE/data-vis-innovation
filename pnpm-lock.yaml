@@ -21,14 +21,17 @@ importers:
         specifier: ^4
         version: 4.14.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       grommet-theme-hpe:
-        specifier: ^5
-        version: 5.8.0(grommet-icons@4.14.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(grommet@2.54.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+        specifier: ^8.1.4
+        version: 8.1.4(grommet@2.54.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       react:
         specifier: ^18.3.1
         version: 18.3.1
       react-dom:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
+      styled-components:
+        specifier: ^6.4.1
+        version: 6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     devDependencies:
       '@vitejs/plugin-react':
         specifier: ^4
@@ -266,6 +269,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@hpe-design/icons-grommet@1.2.0':
+    resolution: {integrity: sha512-xEQTYoun3tuPH4faZrOTUUz6tWoGYB+ePezouFKp97sbQ7sEBJp4QREkE0XF1+jUy+Hb95a61Je8GN2KqmhO/g==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      styled-components: ^6.0.0
+
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
 
@@ -499,13 +508,12 @@ packages:
       react-dom: ^16.6.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       styled-components: '>= 5.x'
 
-  grommet-theme-hpe@5.8.0:
-    resolution: {integrity: sha512-YmKmE7WI3fSimoovD5NogIy1Pag0c4lqyDHH076fEl3lhEpNZ4cgJtcLk+TxhHM5cq9AEfA8ebioNTkoEpYEhQ==}
+  grommet-theme-hpe@8.1.4:
+    resolution: {integrity: sha512-dYIKMz9bFf0o0wwDzhZggtwE2e9A9iTfvK3lzG4Jgo2sQdTQbVPed9Zo+iXTpAcI1HDzHmASwuINFi0OmmwQzw==}
     peerDependencies:
-      grommet: ^2.39.0
-      grommet-icons: ^4.10.0
-      react: ^16.13.1 || ^17.0.1 || ^18.0.0
-      styled-components: ^5.0.0 || ^6.0.0
+      grommet: ^2.50.0
+      react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
+      styled-components: ^6.0.0
 
   grommet@2.54.0:
     resolution: {integrity: sha512-SiaOcpu3cWefRKAeE+Ml1h94Xl/B5ccEF3QO54LcFMuQZLLGaG+tPIEbpqRkSKA+E+HbSr6rI/dY2izhNbyqmQ==}
@@ -514,6 +522,9 @@ packages:
       react: ^16.6.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.6.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
       styled-components: ^5.1.0 || ^6.0.0
+
+  hpe-design-tokens@2.2.3:
+    resolution: {integrity: sha512-a2wQ9kPl5+8cufKMTnFtPa7tYm2p20ZVSXZPryxDT0qkHs0kqKTokzYkDObSuea+ohzC1Gjj7HabmKSlG/xLcg==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -855,6 +866,11 @@ snapshots:
   '@esbuild/win32-x64@0.21.5':
     optional: true
 
+  '@hpe-design/icons-grommet@1.2.0(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+    dependencies:
+      react: 18.3.1
+      styled-components: 6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
@@ -1061,10 +1077,11 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-components: 6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
-  grommet-theme-hpe@5.8.0(grommet-icons@4.14.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(grommet@2.54.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)):
+  grommet-theme-hpe@8.1.4(grommet@2.54.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)):
     dependencies:
+      '@hpe-design/icons-grommet': 1.2.0(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       grommet: 2.54.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
-      grommet-icons: 4.14.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      hpe-design-tokens: 2.2.3
       react: 18.3.1
       styled-components: 6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
@@ -1077,6 +1094,8 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       styled-components: 6.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+
+  hpe-design-tokens@2.2.3: {}
 
   js-tokens@4.0.0: {}
 

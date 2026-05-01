@@ -9,13 +9,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "echarts": "^5",
+    "echarts-for-react": "^3",
+    "grommet": "^2",
+    "grommet-icons": "^4",
+    "grommet-theme-hpe": "^8.1.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "grommet": "^2",
-    "grommet-theme-hpe": "^5",
-    "grommet-icons": "^4",
-    "echarts": "^5",
-    "echarts-for-react": "^3"
+    "styled-components": "^6.4.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4",

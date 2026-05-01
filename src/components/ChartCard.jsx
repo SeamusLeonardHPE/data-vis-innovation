@@ -1,22 +1,24 @@
 // components/ChartCard.jsx
 //
-// Renders a single chart recommendation.
-// primary=true  → full detail card with live ECharts preview, description, accordions
-// primary=false → compact card: name + tagline only
+// ChartCard        — full detail card (primary recommendation)
+// ExpandableChartCard — click-to-expand row for secondary alternatives
 
-import React from 'react';
+import React, { useState } from 'react';
 import ReactECharts from 'echarts-for-react';
 import {
   Accordion,
   AccordionPanel,
   Box,
+  Button,
   Card,
   CardBody,
   CardHeader,
+  Collapsible,
   Heading,
   Tag,
   Text,
 } from 'grommet';
+import { FormDown, FormUp } from 'grommet-icons';
 import { CHARTS } from '../engine.js';
 import { CHART_REGISTRY } from '../charts/index.js';
 
@@ -32,98 +34,138 @@ export function DetailList({ items }) {
   );
 }
 
-export function ChartCard({ chartId, primary }) {
+// Shared chart preview block used by both ChartCard and ExpandableChartCard.
+function ChartPreview({ chartId }) {
+  const entry = CHART_REGISTRY[chartId];
+  if (entry?.option) {
+    return (
+      <Box
+        round="xsmall"
+        overflow="hidden"
+        margin={{ bottom: 'small' }}
+        border={{ color: 'border', size: 'xsmall' }}
+      >
+        <ReactECharts
+          option={entry.option}
+          style={{ height: `${entry.height ?? 240}px`, width: '100%' }}
+          notMerge
+          lazyUpdate
+        />
+      </Box>
+    );
+  }
+  return (
+    <Box
+      height="120px"
+      background="background-contrast"
+      round="xsmall"
+      align="center"
+      justify="center"
+      margin={{ bottom: 'small' }}
+      border={{ color: 'border', size: 'xsmall' }}
+    >
+      <Text size="small" color="text-xweak">
+        Preview coming soon
+      </Text>
+    </Box>
+  );
+}
+
+// Shared detail body — preview + description + accordions.
+function ChartDetail({ chartId, chart }) {
+  return (
+    <>
+      <ChartPreview chartId={chartId} />
+
+      <Text size="small" margin={{ bottom: 'medium' }}>
+        {chart.description}
+      </Text>
+
+      <Accordion>
+        <AccordionPanel label={<Text size="small" weight="bold">Best for</Text>}>
+          <DetailList items={chart.bestFor} />
+        </AccordionPanel>
+        <AccordionPanel label={<Text size="small" weight="bold">When to use</Text>}>
+          <DetailList items={chart.useWhen} />
+        </AccordionPanel>
+        <AccordionPanel label={<Text size="small" weight="bold">Use with caution</Text>}>
+          <DetailList items={chart.useCaution} />
+        </AccordionPanel>
+        <AccordionPanel label={<Text size="small" weight="bold">Avoid when</Text>}>
+          <DetailList items={chart.avoidWhen} />
+        </AccordionPanel>
+        <AccordionPanel label={<Text size="small" weight="bold">Alternatives</Text>}>
+          <DetailList items={chart.alternatives} />
+        </AccordionPanel>
+      </Accordion>
+    </>
+  );
+}
+
+// Primary recommendation — always fully expanded.
+export function ChartCard({ chartId }) {
   const chart = CHARTS[chartId];
   if (!chart) return null;
 
   return (
-    <Card
-      background={primary ? 'background-front' : 'background-back'}
-      elevation={primary ? 'small' : 'none'}
-      border={primary ? undefined : { color: 'border', size: 'xsmall' }}
-    >
+    <Card background="background-front" elevation="small">
       <CardHeader pad={{ horizontal: 'medium', top: 'medium', bottom: 'small' }}>
         <Box direction="row" align="center" justify="between" fill="horizontal">
-          <Heading
-            level={primary ? 3 : 4}
-            margin="none"
-            size={primary ? 'small' : 'xsmall'}
-          >
+          <Heading level={3} margin="none" size="small">
             {chart.name}
           </Heading>
-          {primary && <Tag name="Recommended" size="xsmall" />}
+          <Tag name="Recommended" size="xsmall" />
         </Box>
       </CardHeader>
 
       <CardBody pad={{ horizontal: 'medium', bottom: 'medium' }}>
-        {!primary && (
-          <Text size="small" color="text-weak" margin={{ bottom: 'small' }}>
-            {chart.tagline}
-          </Text>
-        )}
-
-        {primary && (
-          <>
-            {(() => {
-              const entry = CHART_REGISTRY[chartId];
-              if (entry?.option) {
-                return (
-                  <Box
-                    round="xsmall"
-                    overflow="hidden"
-                    margin={{ bottom: 'small' }}
-                    border={{ color: 'border', size: 'xsmall' }}
-                  >
-                    <ReactECharts
-                      option={entry.option}
-                      style={{ height: `${entry.height ?? 240}px`, width: '100%' }}
-                      notMerge
-                      lazyUpdate
-                    />
-                  </Box>
-                );
-              }
-              return (
-                <Box
-                  height="120px"
-                  background="background-contrast"
-                  round="xsmall"
-                  align="center"
-                  justify="center"
-                  margin={{ bottom: 'small' }}
-                  border={{ color: 'border', size: 'xsmall' }}
-                >
-                  <Text size="small" color="text-xweak">
-                    Preview coming soon
-                  </Text>
-                </Box>
-              );
-            })()}
-
-            <Text size="small" margin={{ bottom: 'medium' }}>
-              {chart.description}
-            </Text>
-
-            <Accordion>
-              <AccordionPanel label={<Text size="small" weight="bold">Best for</Text>}>
-                <DetailList items={chart.bestFor} />
-              </AccordionPanel>
-              <AccordionPanel label={<Text size="small" weight="bold">When to use</Text>}>
-                <DetailList items={chart.useWhen} />
-              </AccordionPanel>
-              <AccordionPanel label={<Text size="small" weight="bold">Use with caution</Text>}>
-                <DetailList items={chart.useCaution} />
-              </AccordionPanel>
-              <AccordionPanel label={<Text size="small" weight="bold">Avoid when</Text>}>
-                <DetailList items={chart.avoidWhen} />
-              </AccordionPanel>
-              <AccordionPanel label={<Text size="small" weight="bold">Alternatives</Text>}>
-                <DetailList items={chart.alternatives} />
-              </AccordionPanel>
-            </Accordion>
-          </>
-        )}
+        <ChartDetail chartId={chartId} chart={chart} />
       </CardBody>
     </Card>
   );
 }
+
+// Secondary alternative — click the header row to expand the full detail card.
+export function ExpandableChartCard({ chartId }) {
+  const chart = CHARTS[chartId];
+  const [open, setOpen] = useState(false);
+  if (!chart) return null;
+
+  return (
+    <Box
+      border={{ color: open ? 'brand' : 'border', size: 'xsmall' }}
+      round="xsmall"
+      background="background-front"
+    >
+      {/* Clickable header row */}
+      <Box
+        direction="row"
+        align="center"
+        justify="between"
+        pad={{ horizontal: 'medium', vertical: 'small' }}
+        onClick={() => setOpen((o) => !o)}
+        focusIndicator
+        style={{ cursor: 'pointer' }}
+        role="button"
+        aria-expanded={open}
+      >
+        <Box>
+          <Text weight="bold" size="small">{chart.name}</Text>
+          <Text size="xsmall" color="text-weak">{chart.tagline}</Text>
+        </Box>
+        {open ? <FormUp size="small" /> : <FormDown size="small" />}
+      </Box>
+
+      {/* Collapsible full detail */}
+      <Collapsible open={open}>
+        <Box
+          pad={{ horizontal: 'medium', bottom: 'medium', top: 'xsmall' }}
+          border={{ side: 'top', color: 'border', size: 'xsmall' }}
+        >
+          <ChartDetail chartId={chartId} chart={chart} />
+        </Box>
+      </Collapsible>
+    </Box>
+  );
+}
+
