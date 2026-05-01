@@ -1,6 +1,7 @@
 import 'hpe-design-tokens/dist/css/global.css';
 import 'hpe-design-tokens/dist/css/color.light.css';
 import './charts/echarts-theme.js';
+import './index.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';

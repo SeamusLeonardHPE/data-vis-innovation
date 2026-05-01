@@ -109,6 +109,10 @@ export const TASKS_BY_INTENT = {
     { id: 'network-connections', label: 'Network connections',               mapsToTask: 'explore-network-connections' },
     { id: 'root-cause',          label: 'Root cause / dependency trace',     mapsToTask: 'trace-root-cause-through-dependencies' },
   ],
+  location: [
+    { id: 'by-region',    label: 'Values by region or boundary',  mapsToTask: 'compare-by-region',     boostPrimary: 'choropleth-map' },
+    { id: 'by-location',  label: 'Specific sites or events',      mapsToTask: 'show-point-locations',  boostPrimary: 'map-chart' },
+  ],
 };
 
 export const SECONDARY_QUESTION = {
@@ -119,6 +123,7 @@ export const SECONDARY_QUESTION = {
   relationships: 'How many variables?',
   flow:          'What kind of flow?',
   structure:     'What kind of structure?',
+  location:      'What is your data attached to?',
 };
 
 export function getResults(intentId, taskId) {

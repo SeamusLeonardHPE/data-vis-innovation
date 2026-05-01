@@ -1089,6 +1089,83 @@
     ]
   },
   {
+    "id": "compare-by-region",
+    "term": "Compare values by region",
+    "role": "canonical",
+    "kind": "task",
+    "category": [
+      "task",
+      "geographic"
+    ],
+    "ecosystem": [
+      "data-visualization"
+    ],
+    "description": "Show how a metric varies across defined geographic regions, countries, or administrative boundaries using colour fill.",
+    "decisionHints": [
+      "region",
+      "country",
+      "boundary",
+      "territory",
+      "area"
+    ],
+    "relations": [
+      {
+        "type": "belongs-to-intent",
+        "target": "geographic",
+        "strength": "strong"
+      },
+      {
+        "type": "recommends-visualization",
+        "target": "choropleth-map",
+        "strength": "strong"
+      },
+      {
+        "type": "recommends-visualization",
+        "target": "map-chart",
+        "strength": "weak"
+      }
+    ]
+  },
+  {
+    "id": "show-point-locations",
+    "term": "Show specific locations or events",
+    "role": "canonical",
+    "kind": "task",
+    "category": [
+      "task",
+      "geographic"
+    ],
+    "ecosystem": [
+      "data-visualization"
+    ],
+    "description": "Plot discrete locations — data centres, customer sites, incidents, or deployments — as point markers on a geographic canvas.",
+    "decisionHints": [
+      "point",
+      "location",
+      "site",
+      "marker",
+      "coordinates",
+      "event"
+    ],
+    "relations": [
+      {
+        "type": "belongs-to-intent",
+        "target": "geographic",
+        "strength": "strong"
+      },
+      {
+        "type": "recommends-visualization",
+        "target": "map-chart",
+        "strength": "strong"
+      },
+      {
+        "type": "recommends-visualization",
+        "target": "choropleth-map",
+        "strength": "weak"
+      }
+    ]
+  },
+  {
     "id": "time-series",
     "term": "Time series",
     "role": "canonical",

@@ -1,3 +1,0 @@
-# DataVisRefined
-
-Work in progress.

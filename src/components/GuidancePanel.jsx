@@ -60,6 +60,7 @@ export function GuidancePanel() {
           Not sure where to start? Browse charts organised by what you&apos;re trying to show.
         </Text>
       </Box>
+      <Box background="background-front" round="small" pad="small">
       <Accordion>
         {GUIDANCE_GROUPS.map(({ intent, vizIds }) => (
           <AccordionPanel
@@ -99,6 +100,7 @@ export function GuidancePanel() {
           </AccordionPanel>
         ))}
       </Accordion>
+      </Box>
     </Box>
   );
 }

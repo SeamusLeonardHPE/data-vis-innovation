@@ -24,10 +24,10 @@ import { CHART_REGISTRY } from '../charts/index.js';
 
 export function DetailList({ items }) {
   return (
-    <Box gap="xsmall" pad={{ vertical: 'xsmall' }}>
+    <Box as="ul" gap="xxsmall" pad={{ vertical: 'xsmall', left: 'medium' }} margin="none">
       {items.map((item) => (
-        <Text key={item} size="small" color="text-weak">
-          — {item}
+        <Text key={item} as="li" size="small" color="text-weak">
+          {item}
         </Text>
       ))}
     </Box>
