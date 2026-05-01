@@ -1,13 +1,11 @@
 // components/ChartCard.jsx
 //
 // Renders a single chart recommendation.
-// primary=true  → full detail card with preview placeholder, description, accordions
+// primary=true  → full detail card with live ECharts preview, description, accordions
 // primary=false → compact card: name + tagline only
-//
-// Phase 4: replace the preview placeholder Box with a live ReactECharts preview
-// using SAMPLE_DATA[chartId] from sample-chart-data.js.
 
 import React from 'react';
+import ReactECharts from 'echarts-for-react';
 import {
   Accordion,
   AccordionPanel,
@@ -20,6 +18,7 @@ import {
   Text,
 } from 'grommet';
 import { CHARTS } from '../engine.js';
+import { CHART_REGISTRY } from '../charts/index.js';
 
 export function DetailList({ items }) {
   return (
@@ -65,19 +64,41 @@ export function ChartCard({ chartId, primary }) {
 
         {primary && (
           <>
-            {/* Phase 4: replace this Box with <ReactECharts option={SAMPLE_DATA[chartId]} /> */}
-            <Box
-              height="120px"
-              background="background-contrast"
-              round="xsmall"
-              align="center"
-              justify="center"
-              margin={{ bottom: 'small' }}
-            >
-              <Text size="small" color="text-xweak">
-                Chart preview — {chart.name}
-              </Text>
-            </Box>
+            {(() => {
+              const entry = CHART_REGISTRY[chartId];
+              if (entry?.option) {
+                return (
+                  <Box
+                    round="xsmall"
+                    overflow="hidden"
+                    margin={{ bottom: 'small' }}
+                    border={{ color: 'border', size: 'xsmall' }}
+                  >
+                    <ReactECharts
+                      option={entry.option}
+                      style={{ height: `${entry.height ?? 240}px`, width: '100%' }}
+                      notMerge
+                      lazyUpdate
+                    />
+                  </Box>
+                );
+              }
+              return (
+                <Box
+                  height="120px"
+                  background="background-contrast"
+                  round="xsmall"
+                  align="center"
+                  justify="center"
+                  margin={{ bottom: 'small' }}
+                  border={{ color: 'border', size: 'xsmall' }}
+                >
+                  <Text size="small" color="text-xweak">
+                    Preview coming soon
+                  </Text>
+                </Box>
+              );
+            })()}
 
             <Text size="small" margin={{ bottom: 'medium' }}>
               {chart.description}
