@@ -112,7 +112,7 @@ function TaskButton({ label, selected, onClick }) {
 function ChartSelector({ selectedChart, onSelect }) {
   return (
     <Box gap="xsmall">
-      {Object.entries(CHARTS).map(([id, chart]) => {
+      {Object.entries(CHARTS).sort(([, a], [, b]) => a.name.localeCompare(b.name)).map(([id, chart]) => {
         const selected = selectedChart === id;
         return (
           <Box
@@ -207,11 +207,17 @@ export const DataVisRefinedEmbedded = () => {
   // Reset all selections when switching tabs
   const handleTabChange = (index) => {
     setActiveTab(index);
-    setSelectedIntent(null);
     setSelectedTask(null);
-    setSelectedChart(null);
     setNarrativeText("");
     setDebouncedText("");
+    if (index === 0) {
+      setSelectedChart(null);
+      setSelectedIntent(INTENTS[0].id);
+    } else {
+      setSelectedIntent(null);
+      const firstChart = Object.entries(CHARTS).sort(([, a], [, b]) => a.name.localeCompare(b.name))[0][0];
+      setSelectedChart(firstChart);
+    }
   };
 
   const tasks = selectedIntent ? TASKS_BY_INTENT[selectedIntent] : null;
@@ -223,6 +229,18 @@ export const DataVisRefinedEmbedded = () => {
     : debouncedText.trim()
       ? (narrativeResult?.result ?? null)
       : getResults(selectedIntent, selectedTask);
+
+  const breadcrumb = selectedChart
+    ? ['Browse visualisations', CHARTS[selectedChart]?.name]
+    : debouncedText.trim()
+    ? ['Search', debouncedText.length > 40 ? debouncedText.slice(0, 40) + '…' : debouncedText]
+    : selectedIntent
+    ? [
+        'Data intent',
+        INTENTS.find((i) => i.id === selectedIntent)?.label,
+        selectedTask ? TASKS_BY_INTENT[selectedIntent]?.find((t) => t.id === selectedTask)?.label : null,
+      ].filter(Boolean)
+    : null;
 
   return (
     <Box direction="row" fill overflow="hidden"
@@ -269,6 +287,9 @@ export const DataVisRefinedEmbedded = () => {
                   pad={{ top: "small" }}
                   style={{ animation: "tabFadeIn 0.2s ease" }}
                 >
+                  <Text size="xsmall" color="text">
+                    What are you trying to show? Pick the option that best describes your goal and we’ll recommend the right chart.
+                  </Text>
                   {/* Intent grid */}
                   <Box
                     style={{
@@ -292,9 +313,13 @@ export const DataVisRefinedEmbedded = () => {
               <Tab title="Browse visualisations">
                 <Box
                   key={flashKey}
+                  gap="small"
                   pad={{ top: "small" }}
                   style={{ animation: "tabFadeIn 0.2s ease" }}
                 >
+                  <Text size="xsmall" color="text">
+                    Already know the chart type you want? Browse the full list and jump straight to the detail.
+                  </Text>
                   <ChartSelector
                     selectedChart={selectedChart}
                     onSelect={setSelectedChart}
@@ -389,6 +414,16 @@ export const DataVisRefinedEmbedded = () => {
               </Box>
             ) : (
               <Box gap="medium">
+                {breadcrumb && (
+                  <Text size="xsmall" color="text-weak">
+                    {breadcrumb.map((part, i) => (
+                      <React.Fragment key={i}>
+                        {i > 0 && <Text size="xsmall" color="text-xweak"> › </Text>}
+                        <Text size="xsmall" color={i === breadcrumb.length - 1 ? 'text-strong' : 'text-weak'}>{part}</Text>
+                      </React.Fragment>
+                    ))}
+                  </Text>
+                )}
                 {/* Task refinement — shown when intent is selected and narrative isn't driving results */}
                 {tasks && !narrativeText.trim() && (
                   <Box gap="small">
