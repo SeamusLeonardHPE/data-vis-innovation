@@ -8,6 +8,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Anchor,
   Box,
   Button,
   Grommet,
@@ -23,6 +24,7 @@ import {
   Checkmark,
   Database,
   Filter,
+  Home,
   Target,
 } from "@hpe-design/icons-grommet";
 import { resolveNarrativeInput, CHARTS } from "./engine.js";
@@ -164,6 +166,84 @@ function ChartSelector({ selectedChart, onSelect }) {
   );
 }
 
+// ─── Welcome panel ──────────────────────────────────────────────────────────
+
+function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts }) {
+  const cards = [
+    {
+      icon: <Analytics size="large" />,
+      heading: "Search by description",
+      body: "Describe what you want to communicate and we'll match it to the most effective visualisation.",
+      onClick: onSearchFocus,
+    },
+    {
+      icon: <Target size="large" />,
+      heading: "Browse by data intent",
+      body: "Not sure where to start? Select what you're trying to show and we'll guide you to the right visualisation.",
+      onClick: onBrowseIntent,
+    },
+    {
+      icon: <Filter size="large" />,
+      heading: "Browse visualisations",
+      body: "Already know the name? Browse the full list and jump straight to the detail.",
+      onClick: onBrowseCharts,
+    },
+  ];
+
+  return (
+    <Box gap="medium">
+      <Box gap="xsmall">
+        <Heading level={2} margin="none">
+          Match your intent to the right visualisation
+        </Heading>
+        <Text color="text-weak">
+          Start by describing what you want to show, or select an intent on the left.
+        </Text>
+      </Box>
+      <Box direction="row" gap="medium" fill="horizontal" align="stretch">
+        {cards.map(({ icon, heading, body, onClick }) => (
+          <Box
+            key={heading}
+            flex
+            pad="large"
+            round="small"
+            background="background-front"
+            border={{ color: "border", size: "xsmall" }}
+            gap="medium"
+            align="center"
+            justify="center"
+            onClick={onClick}
+            focusIndicator
+            style={{ textAlign: "center", cursor: "pointer" }}
+          >
+            <Box pad="medium" round="small" background="background-back">
+              {icon}
+            </Box>
+            <Heading level={2} margin="none">
+              {heading}
+            </Heading>
+            <Text color="text-weak">{body}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box border={{ color: 'border' }} round="xsmall" pad="medium" gap="small">
+        <Heading level={4} margin="none">Key concepts</Heading>
+        {[
+          ['Variable', 'A distinct property or dimension in your dataset (e.g. latency, date, country). The number of variables tells you how many distinct properties a visualisation needs to work.'],
+          ['Series', 'A group of values representing one thing — one server, one product line, one status. A visualisation can show multiple series of the same variable.'],
+          ['Category', 'A distinct item being compared or grouped — a country, a month, a service name. Category count determines how many distinct items your data should include.'],
+          ['Data points', 'The total number of individual observations or records in the dataset, regardless of how many categories or series exist.'],
+        ].map(([term, definition]) => (
+          <Box key={term} direction="row" gap="xsmall">
+            <Text size="small" weight="bold" flex={false}>{term}</Text>
+            <Text size="small" color="text-weak">— {definition}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
 // ─── Main embedded component ──────────────────────────────────────────────────
 
 export const DataVisRefinedEmbedded = () => {
@@ -202,6 +282,15 @@ export const DataVisRefinedEmbedded = () => {
 
   const handleTaskClick = (id) => {
     setSelectedTask(selectedTask === id ? null : id);
+  };
+
+  const handleReset = () => {
+    setSelectedIntent(null);
+    setSelectedTask(null);
+    setSelectedChart(null);
+    setNarrativeText('');
+    setDebouncedText('');
+    setActiveTab(0);
   };
 
   // Reset all selections when switching tabs
@@ -339,87 +428,20 @@ export const DataVisRefinedEmbedded = () => {
             {selectedIntent === "not-sure" ? (
               <GuidancePanel />
             ) : !results ? (
-              <Box gap="medium">
-                <Box gap="xsmall">
-                  <Heading level={2} margin="none">
-                    Match your intent to the right visualisation
-                  </Heading>
-                  <Text color="text-weak">
-                    Start by describing what you want to show, or select an intent
-                    on the left.
-                  </Text>
-                </Box>
-                <Box
-                  direction="row"
-                  gap="medium"
-                  fill="horizontal"
-                  align="stretch"
-                >
-                  {[
-                    {
-                      icon: <Analytics size="large" />,
-                      heading: "Search by description",
-                      body: "Describe what you want to communicate and we'll match it to the most effective visualisation.",
-                      onClick: () => searchRef.current?.focus(),
-                    },
-                    {
-                      icon: <Target size="large" />,
-                      heading: "Browse by data intent",
-                      body: "Not sure where to start? Select what you're trying to show and we'll guide you to the right visualisation.",
-                      onClick: () => {
-                        setActiveTab(0);
-                        setFlashKey((k) => k + 1);
-                        handleTabChange(0);
-                      },
-                    },
-                    {
-                      icon: <Filter size="large" />,
-                      heading: "Browse visualisations",
-                      body: "Already know the name? Browse the full list and jump straight to the detail.",
-                      onClick: () => {
-                        setActiveTab(1);
-                        setFlashKey((k) => k + 1);
-                        handleTabChange(1);
-                      },
-                    },
-                  ].map(({ icon, heading, body, onClick }) => (
-                    <Box
-                      key={heading}
-                      flex
-                      pad="large"
-                      round="small"
-                      background="background-front"
-                      border={{ color: "border", size: "xsmall" }}
-                      gap="medium"
-                      align="center"
-                      justify="center"
-                      onClick={onClick}
-                      focusIndicator
-                      style={{ textAlign: "center", cursor: "pointer" }}
-                    >
-                      <Box
-                        pad="medium"
-                        round="small"
-                        background="background-back"
-                      >
-                        {icon}
-                      </Box>
-                      <Heading level={2} margin="none">
-                        {heading}
-                      </Heading>
-                      <Text color="text-weak">{body}</Text>
-                    </Box>
-                  ))}
-                </Box>
-              </Box>
+              <WelcomePanel
+                onSearchFocus={() => searchRef.current?.focus()}
+                onBrowseIntent={() => { setActiveTab(0); setFlashKey((k) => k + 1); handleTabChange(0); }}
+                onBrowseCharts={() => { setActiveTab(1); setFlashKey((k) => k + 1); handleTabChange(1); }}
+              />
             ) : (
               <Box gap="medium">
                 {breadcrumb && (
                   <Text size="xsmall" color="text-weak">
+                    <Anchor size="xsmall" onClick={handleReset} color="text-weak">Home</Anchor>
                     {breadcrumb.map((part, i) => (
                       <React.Fragment key={i}>
-                        {i > 0 && <Text size="xsmall" color="text-xweak"> › </Text>}
-                        <Text size="xsmall" color={i === breadcrumb.length - 1 ? 'text-strong' : 'text-weak'}>{part}</Text>
+                        <Text size="xsmall" color="text-xweak"> › </Text>
+                        <Text size="xsmall" color="text-weak">{part}</Text>
                       </React.Fragment>
                     ))}
                   </Text>
@@ -427,9 +449,9 @@ export const DataVisRefinedEmbedded = () => {
                 {/* Task refinement — shown when intent is selected and narrative isn't driving results */}
                 {tasks && !narrativeText.trim() && (
                   <Box gap="small">
-                    <Text weight="bold">
+                    <Heading level={2} margin="none">
                       {SECONDARY_QUESTION[selectedIntent]}
-                    </Text>
+                    </Heading>
                     <Box direction="row" wrap gap="small">
                       {tasks.map((task) => (
                         <TaskButton
