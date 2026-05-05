@@ -114,6 +114,14 @@ function TaskButton({ label, selected, onClick }) {
 }
 
 function ChartSelector({ selectedChart, onSelect }) {
+  const itemRefs = useRef({});
+
+  useEffect(() => {
+    if (selectedChart && itemRefs.current[selectedChart]) {
+      itemRefs.current[selectedChart].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [selectedChart]);
+
   return (
     <Box gap="xsmall">
       {Object.entries(CHARTS).sort(([, a], [, b]) => a.name.localeCompare(b.name)).map(([id, chart]) => {
@@ -121,6 +129,7 @@ function ChartSelector({ selectedChart, onSelect }) {
         return (
           <Box
             key={id}
+            ref={(el) => { itemRefs.current[id] = el; }}
             onClick={() => onSelect(selected ? null : id)}
             role="button"
             focusIndicator
@@ -170,7 +179,7 @@ function ChartSelector({ selectedChart, onSelect }) {
 
 // ─── Welcome panel ──────────────────────────────────────────────────────────
 
-function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts }) {
+function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts, onSelectChart }) {
   const cards = [
     {
       icon: <Analytics size="large" />,
@@ -210,7 +219,7 @@ function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts }) {
             pad="large"
             round="small"
             background="background-front"
-            border={{ color: "border", size: "xsmall" }}
+            //border={{ color: "border", size: "xsmall" }}
             gap="medium"
             align="center"
             justify="center"
@@ -228,7 +237,60 @@ function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts }) {
           </Box>
         ))}
       </Box>
-      <Box   gap="small">
+      <Box gap="small">
+        <Heading level={4} margin={{ bottom: 'none' }}>Chart library</Heading>
+        <Text size="small" color="text-weak" margin={{ bottom: 'small' }}>
+          {Object.keys(CHARTS).length} visualisation types — click any to explore guidance and data requirements.
+        </Text>
+        <Box
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+            gap: '24px',
+          }}
+        >
+          {Object.entries(CHARTS).sort(([, a], [, b]) => a.name.localeCompare(b.name)).map(([id, chart]) => (
+            <Box
+              key={id}
+              round="small"
+              //border={{ color: 'border', size: 'xsmall' }}
+              background="background-front"
+              overflow="hidden"
+              onClick={() => onSelectChart(id)}
+              focusIndicator
+              style={{ cursor: 'pointer' }}
+            >
+              <Box
+                background="#e3f1ff"
+                align="center"
+                justify="center"
+                pad="medium"
+                height="120px"
+              >
+                <img
+                  src={`/icons/${id}.svg`}
+                  alt=""
+                  style={{ maxHeight: '80px', maxWidth: '100%', objectFit: 'contain' }}
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
+              </Box>
+              <Box pad={{ horizontal: 'small', vertical: 'small' }} gap="xsmall">
+                <Text weight="bold" size="small">{chart.name}</Text>
+                <Text size="xsmall" color="text-weak" style={{
+                  display: '-webkit-box',
+                  WebkitLineClamp: 3,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                }}>
+                  {chart.description}
+                </Text>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+      {/* Key concepts — commented out for now
+      <Box gap="small">
         <Heading level={4} margin={{ bottom: 'small' }}>Key concepts</Heading>
         <NameValueList layout="column" pairProps={{ direction: 'column' }}>
           {[
@@ -243,6 +305,7 @@ function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts }) {
           ))}
         </NameValueList>
       </Box>
+      */}
     </Box>
   );
 }
@@ -435,6 +498,7 @@ export const DataVisRefinedEmbedded = () => {
                 onSearchFocus={() => searchRef.current?.focus()}
                 onBrowseIntent={() => { setActiveTab(0); setFlashKey((k) => k + 1); handleTabChange(0); }}
                 onBrowseCharts={() => { setActiveTab(1); setFlashKey((k) => k + 1); handleTabChange(1); }}
+                onSelectChart={(id) => { setSelectedChart(id); setActiveTab(1); }}
               />
             ) : (
               <Box gap="medium">
