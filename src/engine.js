@@ -21,7 +21,7 @@ export const schemaById = Object.fromEntries(
 function buildChart(id) {
   const entry = schemaById[id];
   if (!entry || !entry.recommendation) return null;
-  const { term, description, recommendation, relations = [] } = entry;
+  const { term, description, recommendation, relations = [], dataRequirements = null } = entry;
   const alternatives = relations
     .filter((r) => r.type === 'alternative-to')
     .map((r) => schemaById[r.target]?.term)
@@ -35,6 +35,7 @@ function buildChart(id) {
     useCaution: recommendation.useCaution ?? [],
     avoidWhen: recommendation.avoidWhen ?? [],
     alternatives,
+    dataRequirements,
   };
 }
 

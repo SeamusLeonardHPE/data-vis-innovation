@@ -17,6 +17,7 @@ import {
   Heading,
   Tag,
   Text,
+  Tip,
 } from 'grommet';
 import { CaretDown, CaretUp } from '@hpe-design/icons-grommet';
 import { CHARTS } from '../engine.js';
@@ -110,6 +111,61 @@ function ChartPreview({ chartId }) {
   );
 }
 
+const DR_TIPS = {
+  'Variables':   'A variable is a distinct property or dimension in your dataset — e.g. date, latency, country. The number shown is how many distinct properties this visualization needs to work.',
+  'Data type':   'The kind of value each property holds — e.g. categorical (named groups like regions or states), numeric (measurable quantities), or time (an ordered sequence of moments or intervals).',
+  'Max series':  'A series is a group of values representing one thing — one server, one product line, one status. Beyond this limit, the groups become too many to tell apart.',
+  'Categories':  'A category is a distinct item being compared or grouped — a country, a month, a service name. This is the recommended range for how many distinct items your data should include.',
+  'Data points': 'The total number of individual observations or records in your dataset. Outside this range the visualization may be unclear or misleading.',
+  'Values':      'All values must be zero or greater. Negative values cannot be meaningfully represented by this visualization type.',
+  'Data order':  'The sequence of your data carries meaning — e.g. time steps or pipeline stages. Do not sort or rearrange records before passing them to this visualization.',
+  'Interaction': 'This visualization relies on hover or click to reveal detail and cannot be fully understood as a static image. Avoid using it in reports, slides, or PDFs.',
+};
+
+function DataRequirements({ dr }) {
+  if (!dr) return null;
+  const rows = [
+    dr.variables != null && ['Variables', String(dr.variables)],
+    dr.dataType && ['Data type', dr.dataType],
+    dr.seriesLimit != null && ['Max series', String(dr.seriesLimit)],
+    (dr.categoryLimit != null || dr.categoryMin != null) && [
+      'Categories',
+      dr.categoryMin != null && dr.categoryLimit != null
+        ? `${dr.categoryMin}–${dr.categoryLimit}`
+        : String(dr.categoryLimit ?? dr.categoryMin),
+    ],
+    (dr.minimumDataPoints || dr.maximumDataPoints) && [
+      'Data points',
+      dr.minimumDataPoints && dr.maximumDataPoints
+        ? `${dr.minimumDataPoints}–${dr.maximumDataPoints}`
+        : dr.minimumDataPoints ? `${dr.minimumDataPoints}+` : `max ${dr.maximumDataPoints}`,
+    ],
+    dr.mustBeNonNegative && ['Values', 'Non-negative only'],
+    dr.requiresOrdering && ['Data order', 'Sequence matters'],
+    dr.interactionRequired && ['Interaction', 'Tooltips required'],
+  ].filter(Boolean);
+
+  if (!rows.length) return null;
+
+  return (
+    <Box gap="xxsmall" background="background-contrast" pad="xsmall" round="xsmall">
+      <Text size="xsmall" weight="bold" color="text-weak">DATA REQUIREMENTS</Text>
+      {rows.map(([label, value]) => (
+        <Box key={label} direction="row" justify="between">
+          {DR_TIPS[label] ? (
+            <Tip content={<Box width={{ max: '260px' }} pad="small"><Text size="xsmall">{DR_TIPS[label]}</Text></Box>}>
+              <Text size="xsmall" style={{ borderBottom: '1px dotted', cursor: 'help' }}>{label}</Text>
+            </Tip>
+          ) : (
+            <Text size="xsmall">{label}</Text>
+          )}
+          <Text size="xsmall" style={{ textAlign: 'end' }}>{value}</Text>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
 // Shared detail body — preview + description + accordions.
 function ChartDetail({ chartId, chart }) {
   return (
@@ -120,19 +176,26 @@ function ChartDetail({ chartId, chart }) {
         {chart.description}
       </Text>
 
-      <Accordion multiple>
-        {[
-          ['Best for',        chart.bestFor],
-          ['When to use',     chart.useWhen],
-          ['Use with caution',chart.useCaution],
-          ['Avoid when',      chart.avoidWhen],
-          ['Alternatives',    chart.alternatives],
-        ].map(([title, items]) => (
-          <AccordionPanel key={title} label={<Text size="medium">{title}</Text>} pad="xxsmall">
-            <DetailList items={items} />
-          </AccordionPanel>
-        ))}
-      </Accordion>
+      <Box direction="row" gap="xlarge" align="start">
+        <Box style={{ width: '70%' }}>
+          <Accordion multiple>
+            {[
+              ['Best for',        chart.bestFor],
+              ['When to use',     chart.useWhen],
+              ['Use with caution',chart.useCaution],
+              ['Avoid when',      chart.avoidWhen],
+              ['Alternatives',    chart.alternatives],
+            ].map(([title, items]) => (
+              <AccordionPanel key={title} label={<Text size="medium">{title}</Text>} pad="xxsmall">
+                <DetailList items={items} />
+              </AccordionPanel>
+            ))}
+          </Accordion>
+        </Box>
+        <Box style={{ width: '30%' }}>
+          <DataRequirements dr={chart.dataRequirements} />
+        </Box>
+      </Box>
     </>
   );
 }
