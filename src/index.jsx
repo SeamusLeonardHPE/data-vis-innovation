@@ -321,6 +321,11 @@ export const DataVisRefinedEmbedded = () => {
   const [flashKey, setFlashKey] = useState(0);
   const [debouncedText, setDebouncedText] = useState("");
   const searchRef = useRef(null);
+  const rightPanelRef = useRef(null);
+
+  const scrollRightToTop = () => {
+    if (rightPanelRef.current) rightPanelRef.current.scrollTop = 0;
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedText(narrativeText), 1000);
@@ -336,6 +341,7 @@ export const DataVisRefinedEmbedded = () => {
       setSelectedIntent(id);
       setSelectedTask(null);
     }
+    scrollRightToTop();
   };
 
   const handleNarrativeChange = (e) => {
@@ -348,6 +354,7 @@ export const DataVisRefinedEmbedded = () => {
 
   const handleTaskClick = (id) => {
     setSelectedTask(selectedTask === id ? null : id);
+    scrollRightToTop();
   };
 
   const handleReset = () => {
@@ -477,7 +484,7 @@ export const DataVisRefinedEmbedded = () => {
                   </Text>
                   <ChartSelector
                     selectedChart={selectedChart}
-                    onSelect={setSelectedChart}
+                    onSelect={(id) => { setSelectedChart(id); scrollRightToTop(); }}
                   />
                 </Box>
               </Tab>
@@ -489,7 +496,7 @@ export const DataVisRefinedEmbedded = () => {
       {/* RIGHT — Results panel */}
       <Box flex fill="vertical" overflow="hidden">
         {/* RIGHT —  panel content */}
-        <Box fill="vertical" overflow="auto">
+        <Box ref={rightPanelRef} fill="vertical" overflow="auto">
           <Box  flex={false} pad="medium" gap="medium">
             {selectedIntent === "not-sure" ? (
               <GuidancePanel />
@@ -498,7 +505,7 @@ export const DataVisRefinedEmbedded = () => {
                 onSearchFocus={() => searchRef.current?.focus()}
                 onBrowseIntent={() => { setActiveTab(0); setFlashKey((k) => k + 1); handleTabChange(0); }}
                 onBrowseCharts={() => { setActiveTab(1); setFlashKey((k) => k + 1); handleTabChange(1); }}
-                onSelectChart={(id) => { setSelectedChart(id); setActiveTab(1); }}
+                onSelectChart={(id) => { setSelectedChart(id); setActiveTab(1); scrollRightToTop(); }}
               />
             ) : (
               <Box gap="medium">
