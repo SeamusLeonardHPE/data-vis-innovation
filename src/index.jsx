@@ -13,6 +13,8 @@ import {
   Button,
   Grommet,
   Heading,
+  NameValueList,
+  NameValuePair,
   Tab,
   Tabs,
   Text,
@@ -226,19 +228,20 @@ function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts }) {
           </Box>
         ))}
       </Box>
-      <Box border={{ color: 'border' }} round="xsmall" pad="medium" gap="small">
-        <Heading level={4} margin="none">Key concepts</Heading>
-        {[
-          ['Variable', 'A distinct property or dimension in your dataset (e.g. latency, date, country). The number of variables tells you how many distinct properties a visualisation needs to work.'],
-          ['Series', 'A group of values representing one thing — one server, one product line, one status. A visualisation can show multiple series of the same variable.'],
-          ['Category', 'A distinct item being compared or grouped — a country, a month, a service name. Category count determines how many distinct items your data should include.'],
-          ['Data points', 'The total number of individual observations or records in the dataset, regardless of how many categories or series exist.'],
-        ].map(([term, definition]) => (
-          <Box key={term} direction="row" gap="xsmall">
-            <Text size="small" weight="bold" flex={false}>{term}</Text>
-            <Text size="small" color="text-weak">— {definition}</Text>
-          </Box>
-        ))}
+      <Box   gap="small">
+        <Heading level={4} margin={{ bottom: 'small' }}>Key concepts</Heading>
+        <NameValueList layout="column" pairProps={{ direction: 'column' }}>
+          {[
+            ['Variable', 'A distinct property or dimension in your dataset (e.g. latency, date, country). The number of variables tells you how many distinct properties a visualisation needs to work.'],
+            ['Series', 'A group of values representing one thing — one server, one product line, one status. A visualisation can show multiple series of the same variable.'],
+            ['Category', 'A distinct item being compared or grouped — a country, a month, a service name. Category count determines how many distinct items your data should include.'],
+            ['Data points', 'The total number of individual observations or records in the dataset, regardless of how many categories or series exist.'],
+          ].map(([term, definition]) => (
+            <NameValuePair key={term} name={term}>
+              <Text size="small" color="text-weak">{definition}</Text>
+            </NameValuePair>
+          ))}
+        </NameValueList>
       </Box>
     </Box>
   );
