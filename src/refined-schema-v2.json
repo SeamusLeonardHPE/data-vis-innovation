@@ -1540,7 +1540,7 @@
     "dataRequirements": {
       "variables": 2,
       "dataType": "categorical + numeric",
-      "seriesLimit": 2,
+      "seriesLimit": 1,
       "categoryLimit": 12,
       "minimumDataPoints": null,
       "maximumDataPoints": null,
@@ -2256,7 +2256,7 @@
     "ecosystem": [
       "data-visualization"
     ],
-    "description": "Represents a whole as a circle divided into slices by category — best suited to simple, static snapshots with very few categories (ideally 2–5). Avoid when categories are similar in size, when showing change over time, or when precise comparison is needed.",
+    "description": "Represents a whole as a circle divided into slices by category — best suited to simple, static snapshots with very few categories (ideally 2–8). Avoid when categories are similar in size, when showing change over time, or when precise comparison is needed.",
     "decisionHints": [
       "few categories",
       "part to whole",
@@ -2296,7 +2296,7 @@
         "When proportional relationships are more important than precise values"
       ],
       "useWhen": [
-        "2–5 mutually exclusive categories that differ clearly in size",
+        "2–8 mutually exclusive categories that differ clearly in size; most effective at 2–5",
         "A static snapshot where time comparison is not needed",
         "The audience needs an intuitive, familiar proportion view"
       ],
@@ -2335,7 +2335,7 @@
     "ecosystem": [
       "data-visualization"
     ],
-    "description": "A variant of the pie chart with an empty centre that can hold a key summary value such as a total count or percentage. Apply the same constraints as a pie chart — 2–5 categories, static snapshot, no fine-grained value comparison.",
+    "description": "A variant of the pie chart with an empty centre that can hold a key summary value such as a total count or percentage. Apply the same constraints as a pie chart — 2–8 categories, static snapshot, no fine-grained value comparison.",
     "decisionHints": [
       "few categories",
       "part to whole",
@@ -2377,7 +2377,7 @@
       ],
       "useWhen": [
         "A meaningful summary value can be placed in the centre (e.g. \"74% protected\")",
-        "2–5 mutually exclusive categories summing to a whole"
+        "2–8 mutually exclusive categories summing to a whole; most readable at 2–5"
       ],
       "useCaution": [
         "Apply the same constraints as pie charts — few categories, no time encoding",
@@ -2823,7 +2823,7 @@
       "dataType": "continuous + continuous + numeric",
       "seriesLimit": null,
       "categoryLimit": null,
-      "minimumDataPoints": null,
+      "minimumDataPoints": 20,
       "maximumDataPoints": 40,
       "mustBeNonNegative": false,
       "requiresOrdering": false,

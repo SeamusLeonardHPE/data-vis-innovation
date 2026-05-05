@@ -443,7 +443,7 @@ export const DataVisRefinedEmbedded = () => {
                   </Box>
                 )}
                 {results.primary && (
-                  <ChartCard chartId={results.primary} primary />
+                  <ChartCard chartId={results.primary} recommended={!selectedChart} />
                 )}
                 {/* "Also consider" is suppressed for direct chart selections — show only when intent-driven */}
                 {!selectedChart && results.secondary?.length > 0 && (

@@ -201,7 +201,7 @@ function ChartDetail({ chartId, chart }) {
 }
 
 // Primary recommendation — always fully expanded.
-export function ChartCard({ chartId }) {
+export function ChartCard({ chartId, recommended = true }) {
   const chart = CHARTS[chartId];
   if (!chart) return null;
 
@@ -216,7 +216,7 @@ export function ChartCard({ chartId }) {
         <Heading level={3} margin="none" size="small">
           {chart.name}
         </Heading>
-        <Tag name="Recommended" size="xsmall" />
+        {recommended && <Tag name="Recommended" size="xsmall" />}
       </CardHeader>
 
       <CardBody pad={{ horizontal: 'medium', bottom: 'medium' }}>
