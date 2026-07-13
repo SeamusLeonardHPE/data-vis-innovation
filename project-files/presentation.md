@@ -1,11 +1,11 @@
-# Data Visualisation Decision Framework
+# Data Visualization Decision Framework
 ### HPE Design System — Innovation Sprint · May 2026
 
 ---
 
 ## 1. The challenge
 
-> *How might we help teams with data-rich experiences decide what visualisation to use, when to use it, how to apply it accessibly, and how to create a consistent HPE experience — without waiting for a fully mature charting framework?*
+> *How might we help teams with data-rich experiences decide what visualization to use, when to use it, how to apply it accessibly, and how to create a consistent HPE experience — without waiting for a fully mature charting framework?*
 
 Product teams at HPE work with deeply data-rich experiences — infrastructure monitoring, capacity planning, fleet health, incident response. Every team faces the same question repeatedly: **what chart should I use here?**
 
@@ -19,13 +19,13 @@ This sprint set out to change that.
 
 ### What this is
 
-- **An experiment in intent-first guidance** — testing whether starting from "what are you trying to communicate?" produces better decisions than starting from a chart catalogue
+- **An experiment in intent-first guidance** — testing whether starting from "what are you trying to communicate?" produces better decisions than starting from a visualization catalogue
 - **An exploration of multiple entry points** — designers can arrive via natural language search, a guided intent flow, or direct alphabetical browse; no single forced path
 - **A reusable, structured schema** — data requirements, intent relationships, recommendation logic, and library availability all live in one machine-readable source of truth, not scattered docs
 - **A foundation for modular interfaces** — the schema is UI-agnostic; the same data could power a Figma plugin, a Slack bot, a documentation page, or a CLI tool
 - **A step toward agent and LLM usage** — the intent → task → chart hierarchy, structured fields, and confidence signals are already designed to be queryable by an agent or MCP tool
 - **A proof of concept that AI can compress sprint cycles** — research, schema design, contradiction auditing, and a working React app delivered in 4 days
-- **A shared vocabulary** — a starting point for teams to talk about visualisation decisions consistently across HPE products
+- **A shared vocabulary** — a starting point for teams to talk about visualization decisions consistently across HPE products
 
 ### What this is not
 
@@ -42,15 +42,16 @@ This sprint set out to change that.
 ## 3. Goals and sprint scope
 
 **Outcome**
-Help product teams choose and apply the right visualisation for their user's intent, data shape, and decision-making context using practical HPE Design System guidance.
+Help product teams choose and apply the right visualization for their user's intent, data shape, and decision-making context using practical HPE Design System guidance.
 
 The goal is to create useful guidance for humans today while structuring the foundation so it can support agent-assisted workflows over time.
 
 **Sprint MVP — what we committed to building**
-- A lightweight "choose the right visualisation" decision-making framework
-- A prioritised 80/20 chart inventory covering the most common HPE use cases
-- A structured schema that can power both human-readable guidance and future agent tooling
-- An interactive tool to make the framework explorable and shareable
+- A lightweight “choose the right visualization” model
+- A prioritized 80/20 chart or visualization inventory
+- 1 GLV / GL-Viz scenario used as a sanity check
+- Open questions and recommended next steps
+
 
 **In scope**
 - Intent-first decision model (what are you trying to communicate?)
@@ -116,7 +117,7 @@ An intent-first model structured around the question users are actually asking:
 A live, shareable React application that makes the framework explorable:
 - **Search by description** — describe what you want to show in plain language
 - **Browse by intent** — guided path from goal to chart recommendation
-- **Browse all charts** — alphabetical directory with full detail
+- **Browse all visualizations** — alphabetical directory with full detail
 - **Chart detail** — preview, guidance panels (best for / use when / caution / avoid), data requirements with tooltips, and HPE library availability
 
 ---
@@ -133,7 +134,7 @@ This reflects how real teams work: the question is never "should I use a pie or 
 The three-level hierarchy allows specificity without overwhelming choices at the first step:
 - **Intent** — the high-level goal (e.g. Compare)
 - **Task** — the specific framing of that goal (e.g. Compare categories vs Rank and compare)
-- **Chart** — the recommended visualisation with confidence level
+- **Chart** — the recommended visualization with confidence level
 
 **Data requirements as a decision gate**
 Each chart includes structured data requirements — how many variables, what types, what limits on categories and series. These act as a practical gate: if your data doesn't match, the chart won't work even if the intent fits.
@@ -145,18 +146,14 @@ An additional entry point allows teams to describe their scenario in plain langu
 
 ## 7. Next steps
 
-**Immediate (next sprint)**
-- Add a 1 GL-Viz / GLV scenario as a worked end-to-end example within the tool
-- Accessibility guidance per chart (WCAG considerations, screen reader patterns, colour contrast requirements)
-- Expand ECharts code examples — working implementation snippets per chart
+**Alignment on visualization inclusion**
+Are we happy to publish guidance for visualization types not yet available in Grommet? The schema currently includes ECharts-only and community chart types. We need a shared position on whether the framework covers intent-level guidance only, or also points to non-Grommet implementations.
 
-**Medium term**
-- Connect the schema to a component library recommendation layer (which Grommet component, which ECharts config)
-- Agent-assisted mode: allow a user to describe a scenario and receive a chart recommendation with rationale, data requirement checklist, and a starting code snippet
-- Integrate with HPE Design System documentation as a living reference
+**Alignment on guidance content**
+For each visualization, we need to agree on two things: the usage recommendations (use when, use with caution, avoid when) and the data requirements (variable count, data types, series and category limits). Both are currently drafted based on general best practice. The next step is to review them against HPE product scenarios and sign off on what we're comfortable publishing.
 
-**Structural foundation already in place**
-The schema structure, intent taxonomy, and tool architecture are already designed to support these extensions. The data requirements fields are machine-readable. The recommendation confidence levels support ranked outputs. The intent → task → chart hierarchy maps cleanly to agent reasoning patterns.
+**Alignment on recommendation logic**
+The tool uses a scoring engine to rank and surface visualizations based on intent, task, and data shape. The weights and rules that determine what gets recommended — and with what confidence — need to be reviewed and agreed. This is the logic that would underpin any future agent-driven or automated recommendation, so getting it right matters beyond the current UI.
 
 ---
 
