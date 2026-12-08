@@ -34,7 +34,7 @@ export default {
   option: null,
   // load() is called by ChartPreview on mount. Returns a resolved ECharts option.
   async load() {
-    const res = await fetch('/geo/usa.json');
+    const res = await fetch(`${import.meta.env.BASE_URL}geo/usa.json`);
     const usaJson = await res.json();
     echarts.registerMap('USA', usaJson, {
       Alaska:      { left: -131, top: 25, width: 15 },
