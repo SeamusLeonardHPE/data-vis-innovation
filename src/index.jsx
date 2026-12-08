@@ -268,7 +268,7 @@ function WelcomePanel({ onSearchFocus, onBrowseIntent, onBrowseCharts, onSelectC
                 height="120px"
               >
                 <img
-                  src={`/icons/${id}.svg`}
+                  src={`${import.meta.env.BASE_URL}icons/${id}.svg`}
                   alt=""
                   style={{ maxHeight: '80px', maxWidth: '100%', objectFit: 'contain' }}
                   onError={(e) => { e.currentTarget.style.display = 'none'; }}
