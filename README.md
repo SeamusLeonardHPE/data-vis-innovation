@@ -36,6 +36,8 @@ The GitHub Actions workflow builds and deploys the app to GitHub Pages whenever 
 2. Under **Build and deployment**, choose **GitHub Actions** as the source.
 3. Push or merge a change to `main`, or manually run **Deploy to GitHub Pages** from the **Actions** tab.
 
+Do not use **Deploy from a branch** for this Vite app: the workflow publishes the built `dist` output, not the repository's source files. It uses pnpm 9, and `pnpm-workspace.yaml` must include the root package (`.`) so dependency caching and installation can run.
+
 After the workflow succeeds, the site is available at `https://seamusleonardhpe.github.io/data-vis-innovation/`. The Vite base path is set for this GitHub Pages project URL during the Actions build.
 
 ---
