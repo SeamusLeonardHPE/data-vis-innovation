@@ -28,6 +28,18 @@ Import the repository URL directly at [codesandbox.io](https://codesandbox.io). 
 
 ---
 
+## Deploying to GitHub Pages
+
+The GitHub Actions workflow builds and deploys the app to GitHub Pages whenever changes are pushed to `main`.
+
+1. In the repository, open **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Push or merge a change to `main`, or manually run **Deploy to GitHub Pages** from the **Actions** tab.
+
+After the workflow succeeds, the site is available at `https://seamusleonardhpe.github.io/data-vis-innovation/`. The Vite base path is set for this GitHub Pages project URL during the Actions build.
+
+---
+
 ## Entry points
 
 | Mode | How it works |
